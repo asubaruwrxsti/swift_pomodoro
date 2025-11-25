@@ -15,6 +15,18 @@ swift run
 
 Running the executable launches the status bar item in the top-right corner. The SwiftPM target embeds an `Info.plist` at link time, so `swift run` produces a bundle-aware helper that can talk to `UNUserNotificationCenter`. Because the app also calls `NSApp.setActivationPolicy(.accessory)` and sets `LSUIElement`, it never shows a Dock icon or regular window.
 
+## Building a standalone .app bundle
+
+If you want the timer to auto-launch at login without opening a Terminal window, package the release binary into the provided `MenuBarTimer.app` bundle and add that bundle to your Login Items.
+
+```sh
+# from repo root
+chmod +x Scripts/package.sh   # one-time, ensures the helper is executable
+Scripts/package.sh            # builds release + copies binary into MenuBarTimer.app
+```
+
+The script runs `swift build -c release`, grabs the resulting `MenuBarTimer` executable, and drops it into `MenuBarTimer.app/Contents/MacOS/MenuBarTimer`. Point macOS to that bundle via **System Settings → General → Login Items → +** so it launches silently in the background on every login.
+
 ## Controls
 
 Open the status bar item's menu to:
